@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>چای آریانا | ثبت سفارش</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--green:#17382f;
+--green2:#224b40;
+--gold:#d6b15a;
+--bg:#f5f5f5;
+--card:#ffffff;
+--text:#222;
+--muted:#777;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Vazirmatn',sans-serif;
+background:
+linear-gradient(to bottom,#f9f9f9,#f1f1f1);
+color:var(--text);
+padding:18px;
+}
+
+.container{
+max-width:760px;
+margin:auto;
+}
+
+/* HEADER */
+
+.header{
+background:white;
+border-radius:24px;
+padding:18px;
+margin-bottom:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.logo{
+height:72px;
+width:auto;
+object-fit:contain;
+display:block;
+margin:auto;
+}
+
+@media(max-width:700px){
+
+.logo{
+height:52px;
+}
+
+}
+
+/* BANNER */
+
+.banner{
+overflow:hidden;
+border-radius:24px;
+margin-bottom:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.10);
+}
+
+.banner img{
+width:100%;
+display:block;
+}
+
+/* CARD */
+
+.card{
+background:var(--card);
+border-radius:24px;
+padding:26px;
+box-shadow:0 12px 35px rgba(0,0,0,.08);
+}
+
+.title{
+font-size:30px;
+font-weight:800;
+color:var(--green);
+text-align:center;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+font-size:14px;
+line-height:2;
+margin-bottom:24px;
+}
+
+/* STOCK */
+
+.stock{
+background:
+linear-gradient(135deg,
+rgba(214,177,90,.14),
+rgba(23,56,47,.08));
+border:1px solid rgba(214,177,90,.25);
+padding:16px;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:24px;
+}
+
+.stock strong{
+color:var(--green);
+font-size:15px;
+}
+
+.stock span{
+font-size:20px;
+font-weight:800;
+color:#a16d0a;
+}
+
+/* FORM */
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+@media(max-width:700px){
+
+.row{
+grid-template-columns:1fr;
+}
+
+}
+
+.group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-size:14px;
+font-weight:700;
+color:#333;
+}
+
+label::after{
+content:" :";
+}
+
+input,
+textarea{
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid #ddd;
+background:#fafafa;
+font-family:inherit;
+font-size:15px;
+transition:.25s;
+}
+
+input:focus,
+textarea:focus{
+outline:none;
+border-color:var(--gold);
+background:white;
+box-shadow:0 0 0 4px rgba(214,177,90,.14);
+}
+
+textarea{
+resize:vertical;
+min-height:110px;
+}
+
+.hint{
+font-size:12px;
+color:#777;
+margin-top:6px;
+}
+
+/* PRICE */
+
+.pricebox{
+margin:20px 0;
+padding:20px;
+border-radius:20px;
+background:
+linear-gradient(135deg,#fff8e6,#fffef8);
+border:1px dashed var(--gold);
+text-align:center;
+}
+
+.price-label{
+font-size:13px;
+color:#777;
+margin-bottom:8px;
+}
+
+.price{
+font-size:30px;
+font-weight:800;
+color:var(--green);
+}
+
+/* PAYMENT */
+
+.payment{
+padding:16px;
+border-radius:18px;
+background:#f7f7f7;
+border:1px solid #ececec;
+margin-bottom:22px;
+}
+
+.payment-title{
+font-weight:800;
+margin-bottom:10px;
+color:#333;
+}
+
+.payrow{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px 0;
+cursor:pointer;
+font-size:15px;
+}
+
+.payrow input{
+width:auto;
+margin:0;
+accent-color:var(--green);
+}
+
+/* BUTTON */
+
+.btn{
+width:100%;
+border:none;
+padding:17px;
+border-radius:16px;
+background:
+linear-gradient(135deg,var(--green),var(--green2));
+color:white;
+font-size:17px;
+font-weight:800;
+cursor:pointer;
+transition:.2s;
+box-shadow:0 12px 24px rgba(23,56,47,.24);
+}
+
+.btn:hover{
+transform:translateY(-1px);
+filter:brightness(1.03);
+}
+
+.btn:disabled{
+opacity:.7;
+cursor:not-allowed;
+}
+
+.fineprint{
+margin-top:14px;
+font-size:12px;
+line-height:2;
+text-align:center;
+color:#777;
+}
+
+.spinner{
+display:none;
+width:18px;
+height:18px;
+border-radius:50%;
+border:3px solid rgba(255,255,255,.35);
+border-top-color:white;
+animation:spin 1s linear infinite;
+vertical-align:middle;
+margin-right:8px;
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+<img src="لوگو.png" class="logo" alt="Ariana Tea">
+</div>
+
+<!-- BANNER -->
+
+<div class="banner">
+<img src="banner.jpg" alt="Ariana Tea Banner">
+</div>
+
+<!-- FORM CARD -->
+
+<div class="card">
+
+<h1 class="title">
+ثبت سفارش چای آریانا
+</h1>
+
+<p class="subtitle">
+لطفاً اطلاعات خود را دقیق وارد کنید تا سفارش شما بدون خطا ثبت شود.
+</p>
+
+<div class="stock">
+<strong>موجودی فعلی</strong>
+<span id="stockCount">1000</span>
+</div>
+
+<form id="orderForm">
+
+<div class="row">
+
+<div class="group">
+<label for="firstName">نام</label>
+<input type="text" id="firstName" required>
+</div>
+
+<div class="group">
+<label for="lastName">نام خانوادگی</label>
+<input type="text" id="lastName" required>
+</div>
+
+</div>
+
+<div class="group">
+<label for="phone">شماره موبایل</label>
+
+<input
+type="tel"
+id="phone"
+required
+placeholder="09133963166 یا 989133963166"
+style="direction:ltr;text-align:left"
+/>
+
+<div class="hint">
+شماره می‌تواند با 09 یا 989 شروع شود.
+</div>
+
+</div>
+
+<div class="group">
+<label for="count">تعداد بسته</label>
+
+<input
+type="number"
+id="count"
+value="1"
+min="1"
+max="1000"
+oninput="calcPrice()"
+/>
+
+</div>
+
+<div class="group">
+<label for="address">آدرس کامل</label>
+
+<textarea
+id="address"
+required
+placeholder="استان، شهر، خیابان، کوچه، پلاک..."
+></textarea>
+
+</div>
+
+<div class="group">
+<label for="postal">کد پستی</label>
+<input type="text" id="postal">
+</div>
+
+<!-- PRICE -->
+
+<div class="pricebox">
+
+<div class="price-label">
+مبلغ قابل پرداخت
+</div>
+
+<div class="price">
+<span id="totalPrice">۵۷۹,۰۰۰</span>
+تومان
+</div>
+
+</div>
+
+<!-- PAYMENT -->
+
+<div class="payment">
+
+<div class="payment-title">
+روش پرداخت
+</div>
+
+<label class="payrow">
+<input type="radio" name="payment" value="online" checked>
+<span>پرداخت آنلاین (زرین‌پال)</span>
+</label>
+
+<label class="payrow">
+<input type="radio" name="payment" value="card">
+<span>کارت به کارت</span>
+</label>
+
+</div>
+
+<button type="submit" class="btn" id="submitBtn">
+
+<span id="btnText">
+ثبت نهایی سفارش
+</span>
+
+<span class="spinner" id="spinner"></span>
+
+</button>
+
+<div class="fineprint">
+با ثبت سفارش، اطلاعات شما برای پردازش و ثبت سفارش ذخیره می‌شود.
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const WEBAPP_URL =
+"https://script.google.com/macros/s/AKfycby0Aoyb4Deuddl5YLxZOhPuPBWcGTtysxAKjAbICWmjVinTUZtOP2c1zHvAYUaVJ8ORww/exec";
+
+const ZARIN_LINK =
+"https://zarinp.al/arianatea";
+
+const UNIT_PRICE = 579000;
+
+const MAX_STOCK = 1000;
+
+/* PRICE */
+
+function calcPrice(){
+
+const countInput =
+document.getElementById("count");
+
+let count =
+parseInt(countInput.value || "1");
+
+if(isNaN(count) || count < 1){
+count = 1;
+}
+
+if(count > MAX_STOCK){
+count = MAX_STOCK;
+}
+
+countInput.value = count;
+
+const total = count * UNIT_PRICE;
+
+document.getElementById("totalPrice")
+.innerText =
+total.toLocaleString("fa-IR");
+
+document.getElementById("stockCount")
+.innerText =
+(MAX_STOCK - count);
+
+}
+
+calcPrice();
+
+/* PHONE */
+
+function normalizePhone(phone){
+
+let digits =
+phone.replace(/\D/g,'');
+
+if(
+digits.startsWith("98")
+&& digits.length === 12
+){
+digits = "0" + digits.slice(2);
+}
+
+return digits;
+
+}
+
+/* SUBMIT */
+
+document
+.getElementById("orderForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const btn =
+document.getElementById("submitBtn");
+
+const spinner =
+document.getElementById("spinner");
+
+const btnText =
+document.getElementById("btnText");
+
+const firstName =
+document.getElementById("firstName")
+.value.trim();
+
+const lastName =
+document.getElementById("lastName")
+.value.trim();
+
+const phone =
+normalizePhone(
+document.getElementById("phone")
+.value.trim()
+);
+
+const count =
+document.getElementById("count")
+.value;
+
+const address =
+document.getElementById("address")
+.value.trim();
+
+const postal =
+document.getElementById("postal")
+.value.trim();
+
+const payment =
+document.querySelector(
+'input[name="payment"]:checked'
+).value;
+
+/* VALIDATION */
+
+if(
+!/^09\d{9}$/.test(phone)
+){
+alert("شماره موبایل معتبر نیست.");
+return;
+}
+
+/* BUTTON STATE */
+
+btn.disabled = true;
+
+spinner.style.display =
+"inline-block";
+
+btnText.innerText =
+"در حال ثبت سفارش...";
+
+/* DATA */
+
+const data = {
+firstName,
+lastName,
+phone,
+count,
+address,
+postal,
+payment
+};
+
+try{
+
+await fetch(
+WEBAPP_URL,
+{
+method:"POST",
+mode:"no-cors",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(data)
+}
+);
+
+/* ONLINE PAYMENT */
+
+if(payment === "online"){
+
+window.top.location.href =
+ZARIN_LINK;
+
+}else{
+
+alert(
+"سفارش شما ثبت شد. برای هماهنگی پرداخت با شما تماس می‌گیریم."
+);
+
+location.reload();
+
+}
+
+}catch(err){
+
+alert(
+"خطا در ثبت سفارش. دوباره تلاش کنید."
+);
+
+btn.disabled = false;
+
+spinner.style.display = "none";
+
+btnText.innerText =
+"ثبت نهایی سفارش";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
